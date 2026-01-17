@@ -1,204 +1,254 @@
-import { GlossaryTerm } from '@/lib/types';
+export interface GlossaryTerm {
+  slug: string;
+  term: string;
+  definition: string;
+  example?: string;
+  relatedTerms?: string[];
+  category: string;
+}
 
 export const glossaryTerms: GlossaryTerm[] = [
   // A
   {
-    id: '1',
-    term: 'Amortissement',
     slug: 'amortissement',
-    definition: 'Constatation comptable de la perte de valeur d\'un bien immobilier ou mobilier due à son usure. En LMNP, l\'amortissement permet de déduire chaque année une fraction du prix d\'acquisition du bien (hors terrain) et du mobilier. Durées courantes : immeuble 25-30 ans, mobilier 5-10 ans, travaux 10-15 ans.',
-    example: 'Pour un appartement de 200 000 € (hors terrain de 30 000 €), l\'amortissement annuel sur 30 ans sera de 5 667 €.',
-    relatedTerms: ['Régime Réel', 'Charges Déductibles', 'Déficit BIC'],
-    category: 'comptable'
+    term: 'Amortissement',
+    definition: 'Mécanisme comptable permettant de déduire chaque année une partie de la valeur d\'un bien (immobilier ou mobilier) de ses revenus imposables. En LMNP au régime réel, l\'amortissement est un avantage fiscal majeur.',
+    example: 'Un appartement de 200 000 € (hors terrain) amorti sur 30 ans permet de déduire environ 6 667 € par an de vos revenus locatifs.',
+    relatedTerms: ['regime-reel', 'duree-amortissement', 'base-amortissable'],
+    category: 'Fiscalité',
   },
   {
-    id: '2',
-    term: 'Abattement Forfaitaire',
     slug: 'abattement-forfaitaire',
-    definition: 'Réduction automatique appliquée aux recettes brutes en régime micro-BIC (50%). L\'administration fiscale applique cet abattement pour tenir compte de vos charges de manière forfaitaire. Si vos charges réelles dépassent 50%, le régime réel sera plus avantageux.',
-    example: 'Pour 12 000 € de loyers perçus, seuls 6 000 € seront imposables grâce à l\'abattement de 50%.',
-    relatedTerms: ['Micro-BIC', 'Recettes Brutes'],
-    category: 'fiscal'
+    term: 'Abattement forfaitaire',
+    definition: 'Réduction automatique appliquée sur les revenus bruts avant calcul de l\'impôt. En Micro-BIC, l\'abattement est de 50% ; en Micro-Foncier, il est de 30%.',
+    example: 'Avec 10 000 € de loyers en Micro-BIC, vous êtes imposé sur 5 000 € (après abattement de 50%).',
+    relatedTerms: ['micro-bic', 'micro-foncier'],
+    category: 'Fiscalité',
   },
   // B
   {
-    id: '3',
-    term: 'BIC',
     slug: 'bic',
-    definition: 'Bénéfices Industriels et Commerciaux - Catégorie de revenus à laquelle appartiennent les revenus de location meublée. Cette classification (différente des revenus fonciers) permet de bénéficier de l\'amortissement. Deux régimes : Micro-BIC (abattement 50%) ou Régime réel (déduction des charges et amortissements).',
-    relatedTerms: ['Micro-BIC', 'Régime Réel', 'LMNP'],
-    category: 'fiscal'
+    term: 'BIC (Bénéfices Industriels et Commerciaux)',
+    definition: 'Catégorie fiscale dans laquelle sont imposés les revenus de la location meublée. Les BIC permettent de bénéficier du régime Micro-BIC ou du régime Réel Simplifié.',
+    example: 'Vos loyers LMNP sont déclarés dans la catégorie BIC, contrairement à la location nue qui relève des revenus fonciers.',
+    relatedTerms: ['micro-bic', 'regime-reel', 'lmnp'],
+    category: 'Fiscalité',
+  },
+  {
+    slug: 'base-amortissable',
+    term: 'Base amortissable',
+    definition: 'Valeur du bien sur laquelle est calculé l\'amortissement. Elle exclut la valeur du terrain (non amortissable) et inclut le prix d\'acquisition, les frais de notaire et les travaux.',
+    example: 'Pour un bien à 200 000 € dont 40 000 € de terrain, la base amortissable est de 160 000 €.',
+    relatedTerms: ['amortissement', 'terrain', 'frais-notaire'],
+    category: 'Comptabilité',
   },
   // C
   {
-    id: '4',
-    term: 'CFE',
-    slug: 'cfe',
-    definition: 'Cotisation Foncière des Entreprises - Impôt local dû par les loueurs meublés. Le montant dépend de la commune et de la valeur locative du local. Exonération possible la première année d\'activité. Déclaration initiale obligatoire via formulaire 1447-C.',
-    example: 'La CFE varie généralement de 200 € à 2 000 € selon les communes.',
-    relatedTerms: ['LMNP', 'Charges Déductibles'],
-    category: 'fiscal'
+    slug: 'charges-deductibles',
+    term: 'Charges déductibles',
+    definition: 'Dépenses que vous pouvez soustraire de vos revenus locatifs pour réduire votre base imposable. En régime réel, cela inclut les intérêts d\'emprunt, la taxe foncière, les charges de copropriété, les travaux, etc.',
+    example: 'Taxe foncière (1 000 €) + charges de copropriété (2 000 €) + intérêts d\'emprunt (3 000 €) = 6 000 € de charges déductibles.',
+    relatedTerms: ['regime-reel', 'interets-emprunt', 'taxe-fonciere'],
+    category: 'Fiscalité',
   },
   {
-    id: '5',
-    term: 'Charges Déductibles',
-    slug: 'charges-deductibles',
-    definition: 'Dépenses pouvant être soustraites des recettes en régime réel : intérêts d\'emprunt, assurances, travaux d\'entretien, frais de gestion, taxe foncière, charges de copropriété, frais comptables, etc.',
-    example: 'Avec 12 000 € de loyers et 8 000 € de charges déductibles, le résultat imposable avant amortissement est de 4 000 €.',
-    relatedTerms: ['Régime Réel', 'Amortissement'],
-    category: 'comptable'
+    slug: 'cfe',
+    term: 'CFE (Cotisation Foncière des Entreprises)',
+    definition: 'Taxe due par les loueurs en meublé, même non professionnels. Elle est calculée sur la valeur locative du bien et varie selon les communes.',
+    example: 'La CFE peut varier de 200 € à plus de 1 500 € selon la commune et la valeur du bien loué.',
+    relatedTerms: ['lmnp', 'charges-deductibles'],
+    category: 'Fiscalité',
   },
   // D
   {
-    id: '6',
-    term: 'Déficit BIC',
     slug: 'deficit-bic',
-    definition: 'Perte fiscale générée lorsque les charges déductibles dépassent les recettes. En LMNP, le déficit est imputable uniquement sur les revenus de location meublée des 10 années suivantes. L\'amortissement ne peut pas créer de déficit (Article 39 C du CGI).',
-    example: 'Un déficit de 5 000 € généré en 2024 pourra être imputé sur les bénéfices LMNP jusqu\'en 2034.',
-    relatedTerms: ['Charges Déductibles', 'Amortissement'],
-    category: 'fiscal'
+    term: 'Déficit BIC',
+    definition: 'Situation où vos charges déductibles dépassent vos revenus locatifs. En LMNP, ce déficit est imputable uniquement sur les revenus de même nature (BIC non professionnels) pendant 10 ans.',
+    example: 'Avec 10 000 € de loyers et 12 000 € de charges, vous avez un déficit BIC de 2 000 € reportable.',
+    relatedTerms: ['bic', 'charges-deductibles', 'report-deficit'],
+    category: 'Fiscalité',
   },
   {
-    id: '7',
-    term: 'Durée de Détention',
-    slug: 'duree-detention',
-    definition: 'Période entre l\'acquisition et la revente d\'un bien. Détermine les abattements sur la plus-value : exonération IR après 22 ans, exonération totale (PS inclus) après 30 ans.',
-    relatedTerms: ['Plus-Value', 'Abattement'],
-    category: 'investissement'
+    slug: 'duree-amortissement',
+    term: 'Durée d\'amortissement',
+    definition: 'Période sur laquelle est étalée la déduction comptable d\'un bien. En LMNP : 25-30 ans pour l\'immobilier, 5-10 ans pour le mobilier.',
+    example: 'Un canapé de 1 000 € amorti sur 7 ans = 143 €/an de déduction.',
+    relatedTerms: ['amortissement', 'mobilier', 'composants'],
+    category: 'Comptabilité',
   },
   // F
   {
-    id: '8',
-    term: 'Frais de Notaire',
     slug: 'frais-notaire',
-    definition: 'Frais d\'acquisition incluant droits de mutation, émoluments du notaire et frais divers. Représentent environ 7-8% du prix dans l\'ancien. Peuvent être intégrés au prix d\'acquisition pour le calcul de la plus-value.',
-    example: 'Pour un bien de 200 000 €, les frais de notaire représentent environ 14 000 à 16 000 €.',
-    relatedTerms: ['Plus-Value', 'Prix d\'Acquisition'],
-    category: 'investissement'
+    term: 'Frais de notaire',
+    definition: 'Frais d\'acquisition comprenant les droits de mutation, émoluments du notaire et frais divers. Ils sont généralement de 7-8% dans l\'ancien et 2-3% dans le neuf.',
+    example: 'Pour un bien à 200 000 € dans l\'ancien, comptez environ 16 000 € de frais de notaire.',
+    relatedTerms: ['base-amortissable', 'prix-acquisition'],
+    category: 'Acquisition',
   },
   // I
   {
-    id: '9',
-    term: 'Intérêts d\'Emprunt',
     slug: 'interets-emprunt',
-    definition: 'Part du remboursement de prêt correspondant au coût du crédit (hors capital). Déductibles intégralement des revenus en régime réel. Ne pas confondre avec la mensualité totale qui inclut le remboursement du capital.',
-    example: 'Sur une mensualité de 1 000 €, si 300 € correspondent aux intérêts, seuls ces 300 € sont déductibles.',
-    relatedTerms: ['Charges Déductibles', 'Régime Réel'],
-    category: 'comptable'
+    term: 'Intérêts d\'emprunt',
+    definition: 'Partie de vos mensualités de crédit correspondant à la rémunération de la banque. En régime réel, ils sont intégralement déductibles de vos revenus locatifs.',
+    example: 'Sur une mensualité de 800 €, si 300 € correspondent aux intérêts, vous pouvez déduire 3 600 €/an.',
+    relatedTerms: ['charges-deductibles', 'regime-reel'],
+    category: 'Financement',
   },
   // L
   {
-    id: '10',
-    term: 'LMNP',
     slug: 'lmnp',
-    definition: 'Loueur en Meublé Non Professionnel - Statut fiscal permettant de louer un bien meublé tout en bénéficiant d\'avantages fiscaux. Conditions : recettes < 23 000 €/an OU recettes < autres revenus du foyer. Au-delà, statut LMP (Loueur Meublé Professionnel).',
-    relatedTerms: ['LMP', 'Micro-BIC', 'Régime Réel'],
-    category: 'juridique'
+    term: 'LMNP (Loueur Meublé Non Professionnel)',
+    definition: 'Statut fiscal permettant de louer un logement meublé tout en bénéficiant d\'avantages fiscaux. Pour être LMNP, vos recettes locatives doivent être inférieures à 23 000 €/an ET aux autres revenus du foyer.',
+    example: 'Si vous percevez 15 000 €/an de loyers meublés et 50 000 € de salaire, vous êtes LMNP.',
+    relatedTerms: ['lmp', 'bic', 'location-meublee'],
+    category: 'Statut',
   },
   {
-    id: '11',
-    term: 'LMP',
     slug: 'lmp',
-    definition: 'Loueur en Meublé Professionnel - Statut applicable quand les recettes dépassent 23 000 €/an ET représentent plus de 50% des revenus du foyer. Cotisations sociales obligatoires mais avantages fiscaux spécifiques (imputation des déficits sur le revenu global).',
-    relatedTerms: ['LMNP', 'Cotisations Sociales'],
-    category: 'juridique'
+    term: 'LMP (Loueur Meublé Professionnel)',
+    definition: 'Statut fiscal s\'appliquant lorsque les recettes locatives dépassent 23 000 €/an ET les autres revenus du foyer. Le LMP implique des cotisations sociales mais offre d\'autres avantages.',
+    example: 'Avec 30 000 €/an de loyers meublés et 25 000 € de salaire, vous basculez automatiquement en LMP.',
+    relatedTerms: ['lmnp', 'cotisations-sociales'],
+    category: 'Statut',
   },
   {
-    id: '12',
-    term: 'Liasse Fiscale',
-    slug: 'liasse-fiscale',
-    definition: 'Ensemble des formulaires à déposer annuellement en régime réel (2031, 2033-A à 2033-G). Comprend le bilan, le compte de résultat et les annexes. Dépôt obligatoire avant début mai.',
-    relatedTerms: ['Régime Réel', 'Déclaration'],
-    category: 'fiscal'
+    slug: 'location-meublee',
+    term: 'Location meublée',
+    definition: 'Location d\'un logement équipé de mobilier permettant au locataire de vivre immédiatement. Une liste minimale de meubles est définie par décret (lit, table, chaises, plaques de cuisson, etc.).',
+    example: 'Le logement doit contenir au minimum : literie avec couette/couverture, rideaux, plaques de cuisson, four/micro-ondes, réfrigérateur, vaisselle, ustensiles de cuisine, table, chaises, luminaires, rangements.',
+    relatedTerms: ['lmnp', 'bic'],
+    category: 'Définition',
   },
   // M
   {
-    id: '13',
-    term: 'Micro-BIC',
     slug: 'micro-bic',
-    definition: 'Régime fiscal simplifié avec abattement forfaitaire de 50% sur les recettes. Accessible si recettes < 77 700 €/an (188 700 € pour meublés de tourisme classés). Pas de comptabilité obligatoire mais pas d\'amortissement possible.',
-    example: 'Avec 10 000 € de loyers, base imposable = 5 000 € après abattement de 50%.',
-    relatedTerms: ['BIC', 'Abattement Forfaitaire', 'Régime Réel'],
-    category: 'fiscal'
+    term: 'Micro-BIC',
+    definition: 'Régime fiscal simplifié pour les loueurs meublés dont les recettes sont inférieures à 77 700 €/an. Il offre un abattement forfaitaire de 50% sur les revenus.',
+    example: 'Avec 12 000 € de loyers, vous déclarez 6 000 € (après abattement) imposés à votre TMI.',
+    relatedTerms: ['bic', 'abattement-forfaitaire', 'regime-reel'],
+    category: 'Régime fiscal',
   },
   {
-    id: '14',
-    term: 'Mobilier',
+    slug: 'micro-foncier',
+    term: 'Micro-Foncier',
+    definition: 'Régime fiscal simplifié pour la location nue dont les revenus bruts sont inférieurs à 15 000 €/an. Il offre un abattement forfaitaire de 30%.',
+    example: 'Avec 10 000 € de loyers nus, vous déclarez 7 000 € (après abattement de 30%).',
+    relatedTerms: ['revenus-fonciers', 'abattement-forfaitaire'],
+    category: 'Régime fiscal',
+  },
+  {
     slug: 'mobilier',
-    definition: 'Équipements nécessaires pour qualifier une location de meublée (liste réglementaire). Comprend literie, cuisine équipée, rangements, etc. Amortissable sur 5 à 10 ans en régime réel. Factures à conserver.',
-    relatedTerms: ['Amortissement', 'Location Meublée'],
-    category: 'juridique'
+    term: 'Mobilier',
+    definition: 'Ensemble des meubles et équipements présents dans un logement meublé. En LMNP au régime réel, le mobilier est amorti sur 5 à 10 ans selon sa nature.',
+    example: 'Un équipement complet de 15 000 € amorti sur 7 ans = 2 143 €/an de déduction.',
+    relatedTerms: ['amortissement', 'duree-amortissement', 'location-meublee'],
+    category: 'Acquisition',
   },
   // P
   {
-    id: '15',
-    term: 'Plus-Value Immobilière',
     slug: 'plus-value',
-    definition: 'Gain réalisé lors de la revente d\'un bien (prix de vente - prix d\'acquisition). Depuis 2025, les amortissements déduits sont réintégrés pour le calcul. Abattements progressifs selon la durée de détention (exonération IR après 22 ans, totale après 30 ans).',
-    example: 'Bien acheté 200 000 €, vendu 280 000 € après 15 ans = Plus-value brute de 80 000 € + amortissements réintégrés.',
-    relatedTerms: ['Durée de Détention', 'Abattement', 'Amortissement'],
-    category: 'fiscal'
+    term: 'Plus-value immobilière',
+    definition: 'Gain réalisé lors de la revente d\'un bien immobilier (prix de vente - prix d\'achat). En LMNP, la plus-value est soumise au régime des particuliers avec abattements pour durée de détention.',
+    example: 'Bien acheté 200 000 € et revendu 250 000 € = plus-value brute de 50 000 €.',
+    relatedTerms: ['abattement-plus-value', 'reintegration-amortissements'],
+    category: 'Fiscalité',
   },
   {
-    id: '16',
-    term: 'Prélèvements Sociaux',
     slug: 'prelevements-sociaux',
-    definition: 'Cotisations sociales prélevées sur les revenus locatifs (CSG, CRDS, etc.). Taux global de 17,2% sur les BIC. S\'ajoutent à l\'impôt sur le revenu. Pour la plus-value : exonération après 30 ans de détention.',
-    relatedTerms: ['BIC', 'Plus-Value'],
-    category: 'fiscal'
+    term: 'Prélèvements sociaux',
+    definition: 'Cotisations sociales prélevées sur les revenus du patrimoine au taux global de 17,2%. Ils s\'ajoutent à l\'impôt sur le revenu.',
+    example: 'Sur une base imposable de 5 000 €, les prélèvements sociaux sont de 860 € (5 000 × 17,2%).',
+    relatedTerms: ['tmi', 'base-imposable'],
+    category: 'Fiscalité',
   },
   // R
   {
-    id: '17',
-    term: 'Régime Réel',
     slug: 'regime-reel',
-    definition: 'Régime fiscal permettant la déduction des charges réelles et l\'amortissement du bien. Obligatoire si recettes > 77 700 €/an ou sur option. Comptabilité obligatoire. Plus avantageux si charges > 50% des recettes.',
-    relatedTerms: ['Micro-BIC', 'Amortissement', 'Charges Déductibles'],
-    category: 'fiscal'
+    term: 'Régime Réel Simplifié',
+    definition: 'Régime fiscal permettant de déduire toutes les charges réelles et d\'amortir le bien immobilier et le mobilier. Plus complexe mais souvent plus avantageux que le Micro-BIC.',
+    example: 'Avec 10 000 € de loyers, 4 000 € de charges et 5 000 € d\'amortissement, votre base imposable est de 1 000 €.',
+    relatedTerms: ['charges-deductibles', 'amortissement', 'micro-bic'],
+    category: 'Régime fiscal',
   },
   {
-    id: '18',
-    term: 'Report d\'Amortissement',
-    slug: 'report-amortissement',
-    definition: 'Mécanisme permettant de différer l\'utilisation d\'amortissements excédentaires. L\'amortissement ne pouvant créer de déficit, l\'excédent est reporté sur les exercices suivants sans limite de durée.',
-    example: 'Si l\'amortissement théorique est de 6 000 € mais le résultat avant amortissement de 4 000 €, les 2 000 € excédentaires sont reportés.',
-    relatedTerms: ['Amortissement', 'Article 39 C'],
-    category: 'comptable'
+    slug: 'reintegration-amortissements',
+    term: 'Réintégration des amortissements',
+    definition: 'Depuis 2025, les amortissements déduits doivent être réintégrés dans le calcul de la plus-value lors de la revente, augmentant potentiellement l\'impôt sur la plus-value.',
+    example: 'Après 10 ans d\'amortissements (50 000 €), ces derniers s\'ajoutent à la plus-value imposable lors de la revente.',
+    relatedTerms: ['amortissement', 'plus-value'],
+    category: 'Fiscalité',
+  },
+  {
+    slug: 'revenus-fonciers',
+    term: 'Revenus fonciers',
+    definition: 'Catégorie fiscale dans laquelle sont imposés les revenus de la location nue (non meublée). Ils relèvent soit du Micro-Foncier, soit du régime réel foncier.',
+    example: 'Vos loyers de location nue sont déclarés en revenus fonciers, avec un abattement de 30% en Micro-Foncier.',
+    relatedTerms: ['micro-foncier', 'location-nue'],
+    category: 'Fiscalité',
+  },
+  {
+    slug: 'report-deficit',
+    term: 'Report de déficit',
+    definition: 'Possibilité de reporter un déficit BIC non utilisé sur les revenus de même nature des années suivantes. La durée de report est de 10 ans en LMNP.',
+    example: 'Un déficit de 3 000 € en année N peut réduire vos revenus BIC imposables jusqu\'en année N+10.',
+    relatedTerms: ['deficit-bic', 'bic'],
+    category: 'Fiscalité',
   },
   // T
   {
-    id: '19',
-    term: 'TMI',
-    slug: 'tmi',
-    definition: 'Tranche Marginale d\'Imposition - Taux d\'imposition applicable à la dernière tranche de revenus. Tranches 2025 : 0%, 11%, 30%, 41%, 45%. Détermine l\'impact fiscal des revenus locatifs.',
-    example: 'Avec un TMI de 30%, 1 000 € de revenus locatifs imposables génèrent 300 € d\'IR + 172 € de PS = 472 € d\'impôts.',
-    relatedTerms: ['Impôt sur le Revenu', 'Prélèvements Sociaux'],
-    category: 'fiscal'
-  },
-  {
-    id: '20',
-    term: 'Taxe Foncière',
     slug: 'taxe-fonciere',
-    definition: 'Impôt local annuel dû par le propriétaire. Déductible en régime réel. Montant variable selon la commune et la valeur locative cadastrale. Non refacturable au locataire (sauf taxe d\'enlèvement des ordures ménagères).',
-    relatedTerms: ['Charges Déductibles', 'TEOM'],
-    category: 'fiscal'
-  },
-  // V
-  {
-    id: '21',
-    term: 'Valeur Locative Cadastrale',
-    slug: 'valeur-locative-cadastrale',
-    definition: 'Valeur théorique du loyer annuel servant de base au calcul de la taxe foncière et de la CFE. Fixée par l\'administration fiscale. Peut être contestée si manifestement excessive.',
-    relatedTerms: ['Taxe Foncière', 'CFE'],
-    category: 'fiscal'
+    term: 'Taxe foncière',
+    definition: 'Impôt local annuel dû par les propriétaires de biens immobiliers. En régime réel LMNP, elle est intégralement déductible des revenus locatifs.',
+    example: 'Une taxe foncière de 1 200 € est déductible à 100% de vos loyers en régime réel.',
+    relatedTerms: ['charges-deductibles', 'regime-reel'],
+    category: 'Fiscalité',
   },
   {
-    id: '22',
-    term: 'Valeur du Terrain',
-    slug: 'valeur-terrain',
-    definition: 'Part du prix d\'acquisition correspondant au terrain. Non amortissable car le terrain ne se déprécie pas. Généralement estimée entre 15% et 20% du prix total selon la localisation.',
-    example: 'Pour un appartement de 200 000 €, on estime souvent la valeur du terrain à 30 000 € (15%), soit 170 000 € amortissables.',
-    relatedTerms: ['Amortissement', 'Prix d\'Acquisition'],
-    category: 'comptable'
-  }
+    slug: 'terrain',
+    term: 'Terrain (valeur)',
+    definition: 'Part du prix d\'acquisition correspondant au sol sur lequel est construit le bien. Le terrain n\'est jamais amortissable car il ne se déprécie pas dans le temps.',
+    example: 'Pour un appartement à 200 000 €, on estime généralement la valeur du terrain entre 15% et 20% (30 000 à 40 000 €).',
+    relatedTerms: ['base-amortissable', 'amortissement'],
+    category: 'Comptabilité',
+  },
+  {
+    slug: 'tmi',
+    term: 'TMI (Tranche Marginale d\'Imposition)',
+    definition: 'Taux d\'imposition appliqué à la dernière tranche de vos revenus. En France, les TMI sont : 0%, 11%, 30%, 41% et 45%.',
+    example: 'Si vous êtes dans la tranche à 30%, chaque euro supplémentaire de revenu imposable vous coûte 30 centimes d\'impôt.',
+    relatedTerms: ['prelevements-sociaux', 'base-imposable'],
+    category: 'Fiscalité',
+  },
+  {
+    slug: 'tri',
+    term: 'TRI (Taux de Rendement Interne)',
+    definition: 'Indicateur financier mesurant la rentabilité d\'un investissement en tenant compte de tous les flux (achat, loyers, charges, impôts, revente). Plus le TRI est élevé, plus l\'investissement est rentable.',
+    example: 'Un TRI de 6% signifie que votre investissement vous rapporte l\'équivalent d\'un placement à 6%/an.',
+    relatedTerms: ['rendement', 'cash-flow'],
+    category: 'Finance',
+  },
 ];
+
+export function getTermBySlug(slug: string): GlossaryTerm | undefined {
+  return glossaryTerms.find((term) => term.slug === slug);
+}
+
+export function getTermsByLetter(letter: string): GlossaryTerm[] {
+  return glossaryTerms.filter((term) => 
+    term.term.toLowerCase().startsWith(letter.toLowerCase())
+  );
+}
+
+export function getTermsByCategory(category: string): GlossaryTerm[] {
+  return glossaryTerms.filter((term) => term.category === category);
+}
+
+export function getAllLetters(): string[] {
+  const letters = new Set(glossaryTerms.map((term) => term.term[0].toUpperCase()));
+  return Array.from(letters).sort();
+}
+
+export function getAllCategories(): string[] {
+  const categories = new Set(glossaryTerms.map((term) => term.category));
+  return Array.from(categories).sort();
+}
